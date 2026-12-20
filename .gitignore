@@ -1,0 +1,6 @@
+__pycache__/
+dist/
+*.pem
+!icons-public.pem
+*.key
+.env

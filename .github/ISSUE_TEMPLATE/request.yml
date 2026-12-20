@@ -1,0 +1,15 @@
+name: Запросить значок
+description: Укажите приложение, для которого нужен значок.
+title: "[Запрос] "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Название приложения
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Ссылка на приложение или имя пакета
+      description: Укажите ссылку на магазин или сайт разработчика, если она есть.

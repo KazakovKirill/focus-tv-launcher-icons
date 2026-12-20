@@ -1,0 +1,21 @@
+name: Предложить значок
+description: Предложите новый значок или замену существующего.
+title: "[Значок] "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Название приложения
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Ссылка на приложение или имя пакета
+  - type: textarea
+    id: artwork
+    attributes:
+      label: Изображение и источник
+      description: Приложите изображение или укажите ссылку. Укажите автора и условия использования.
+    validations:
+      required: true

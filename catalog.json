@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "icons": [
+    {
+      "name": "anydesk",
+      "packages": [
+        "com.anydesk.anydeskandroid"
+      ],
+      "scale": 1.11
+    },
+    {
+      "name": "appletv",
+      "packages": [
+        "com.apple.atve.androidtv.appletv"
+      ],
+      "scale": 1.17,
+      "tint": "foreground"
+    },
+    {
+      "name": "compass",
+      "packages": [
+        "com.android.browser",
+        "com.android.chrome"
+      ],
+      "scale": 1.17,
+      "tint": "#46aaf8"
+    },
+    {
+      "name": "film_slate",
+      "packages": [
+        "watch.kino.mod"
+      ],
+      "scale": 1.17,
+      "tint": "#34c9c5"
+    },
+    {
+      "name": "folder",
+      "packages": [
+        "com.android.documentsui",
+        "com.google.android.documentsui",
+        "com.google.android.apps.nbu.files"
+      ],
+      "scale": 1.16,
+      "tint": "#ffbd3e"
+    },
+    {
+      "name": "folder_open",
+      "packages": [
+        "com.alphainventor.filemanager"
+      ],
+      "scale": 1.2,
+      "tint": "#6ba5fa"
+    },
+    {
+      "name": "game_controller",
+      "packages": [
+        "com.google.android.play.games"
+      ],
+      "scale": 1.3,
+      "tint": "#b399ff"
+    },
+    {
+      "name": "gear_six",
+      "packages": [
+        "com.android.tv.settings",
+        "com.android.settings"
+      ],
+      "scale": 1.1,
+      "tint": "#94adb9"
+    },
+    {
+      "name": "google_photos",
+      "packages": [
+        "com.google.android.apps.photos"
+      ],
+      "neutral": "google_photos_mono"
+    },
+    {
+      "name": "google_play",
+      "packages": [
+        "com.android.vending"
+      ],
+      "scale": 0.99,
+      "neutral": "google_play_mono"
+    },
+    {
+      "name": "jellyfin",
+      "packages": [
+        "org.jellyfin.androidtv",
+        "org.jellyfin.mobile"
+      ]
+    },
+    {
+      "name": "keyboard",
+      "packages": [
+        "org.liskovsoft.androidtv.rukeyboard"
+      ],
+      "scale": 1.17,
+      "tint": "#85c4ff"
+    },
+    {
+      "name": "kodi",
+      "packages": [
+        "org.xbmc.kodi"
+      ],
+      "scale": 0.95
+    },
+    {
+      "name": "monitor_play",
+      "packages": [
+        "ca.dstudio.atvlauncher.pro"
+      ],
+      "scale": 1.17,
+      "tint": "#789cff"
+    },
+    {
+      "name": "music_notes",
+      "packages": [
+        "com.android.music",
+        "com.google.android.music"
+      ],
+      "scale": 1.2,
+      "tint": "#ff627a"
+    },
+    {
+      "name": "netflix",
+      "packages": [
+        "com.netflix.ninja",
+        "com.netflix.mediaclient"
+      ],
+      "scale": 0.99
+    },
+    {
+      "name": "play",
+      "packages": [
+        "com.phtv.app"
+      ],
+      "scale": 1.15,
+      "tint": "#ff9800"
+    },
+    {
+      "name": "plex",
+      "packages": [
+        "com.plexapp.android"
+      ],
+      "scale": 1.34
+    },
+    {
+      "name": "primevideo",
+      "packages": [
+        "com.amazon.amazonvideo.livingroom",
+        "com.amazon.avod.thirdpartyclient"
+      ],
+      "scale": 1.59
+    },
+    {
+      "name": "security_camera",
+      "packages": [],
+      "scale": 1.15,
+      "tint": "#64b2ff"
+    },
+    {
+      "name": "spotify",
+      "packages": [
+        "com.spotify.tv.android",
+        "com.spotify.music"
+      ],
+      "scale": 0.98
+    },
+    {
+      "name": "ted",
+      "packages": [
+        "com.ted.android"
+      ],
+      "scale": 1.25
+    },
+    {
+      "name": "television",
+      "packages": [
+        "com.android.tv",
+        "com.google.android.tv",
+        "com.bisv.tv"
+      ],
+      "scale": 1.14,
+      "tint": "#26baff"
+    },
+    {
+      "name": "timer",
+      "packages": [],
+      "scale": 1.12,
+      "tint": "#53caa5"
+    },
+    {
+      "name": "twitch",
+      "packages": [
+        "tv.twitch.android.app"
+      ],
+      "scale": 0.96
+    },
+    {
+      "name": "video_camera",
+      "packages": [],
+      "scale": 1.18,
+      "tint": "#58d89f"
+    },
+    {
+      "name": "vlcmediaplayer",
+      "packages": [
+        "org.videolan.vlc"
+      ]
+    },
+    {
+      "name": "youtube",
+      "packages": [
+        "com.google.android.youtube.tv",
+        "com.google.android.youtube",
+        "com.vanced.android.youtube",
+        "app.revanced.android.youtube",
+        "org.smarttube.stable",
+        "org.smarttube.beta",
+        "com.liskovsoft.smarttubetv"
+      ],
+      "scale": 1.2,
+      "neutral": "youtube_mono"
+    }
+  ]
+}

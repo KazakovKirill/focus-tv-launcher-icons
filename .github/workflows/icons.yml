@@ -1,0 +1,63 @@
+name: Check and publish icons
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - catalog.json
+      - icons/**
+      - SOURCES.md
+      - Phosphor-LICENSE.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest
+      - run: python3 -B build.py
+      - run: node --check sign.mjs
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'KazakovKirill/tv-launcher-icons'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: icon-releases
+    concurrency: icon-releases
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B build.py
+      - name: Check the release number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version catalog.json)
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          previous=$(printf '%s\n' "$tags" | sed -n 's/^v\([0-9]\+\)$/\1/p' | sort -nr | head -1)
+          if (( version <= ${previous:-0} )); then
+            echo "Increase the catalog version above $previous."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Sign the manifest
+        env:
+          ICON_SIGNING_KEY: ${{ secrets.ICON_SIGNING_KEY }}
+        run: node sign.mjs
+      - name: Publish the signed collection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" dist/icons.json dist/icons.zip --target "$GITHUB_SHA" --latest \
+            --title "TV Launcher icons $VERSION" --notes "Verified collection for Focus. See catalog.json in this release for the package list."
