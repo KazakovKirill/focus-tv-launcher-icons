@@ -27,6 +27,16 @@ class CollectionTest(unittest.TestCase):
             self.assertTrue(icons["youtube"]["neutral"]["paths"][0]["evenOdd"])
             self.assertEqual("b8ffffff", icons["google_play"]["neutral"]["paths"][1]["argb"])
 
+    def test_vanya_tv_keeps_the_letter_when_the_launcher_tints_the_shield(self):
+        rows = compile_icons(self.catalog["icons"], ROOT / "icons")
+        matches = [icon for icon in rows if "com.vanyavpn.android.client" in icon["packages"]]
+        self.assertEqual(["vanyavpn"], [icon["name"] for icon in matches])
+        shield, letter = matches[0]["vector"]["paths"]
+        neutral, = matches[0]["neutral"]["paths"]
+        self.assertNotEqual(shield["argb"], letter["argb"])
+        self.assertTrue(neutral["evenOdd"])
+        self.assertEqual(shield["d"] + " " + letter["d"], neutral["d"])
+
     def test_rejects_bad_metadata(self):
         rows = self.catalog["icons"]
         for updates in ({"packages": ["a.b", "a.b"]}, {"scale": 0}, {"scale": True},

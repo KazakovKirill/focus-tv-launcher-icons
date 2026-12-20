@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "icons": [
     {
       "name": "anydesk",
@@ -276,6 +276,17 @@
         "tv.twitch.android.app"
       ],
       "scale": 0.96
+    },
+    {
+      "name": "vanyavpn",
+      "packages": [
+        "com.vanyavpn.android.client"
+      ],
+      "neutral": "vanyavpn_mono",
+      "badge": [
+        36,
+        33
+      ]
     },
     {
       "name": "video_camera",
