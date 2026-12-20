@@ -37,6 +37,22 @@ class CollectionTest(unittest.TestCase):
         self.assertTrue(neutral["evenOdd"])
         self.assertEqual(shield["d"] + " " + letter["d"], neutral["d"])
 
+    def test_video_apps_resolve_by_package(self):
+        rows = compile_icons(self.catalog["icons"], ROOT / "icons")
+        packages = {package: row["name"] for row in rows for package in row["packages"]}
+        for package, name in (
+            ("ru.ivi.client", "ivi"),
+            ("ru.kinopoisk.tv", "kinopoisk"),
+            ("ru.kinopoisk", "kinopoisk"),
+            ("tv.okko.androidtv", "okko"),
+            ("ru.more.play", "okko"),
+            ("com.tcl.ui_mediaCenter", "tcl_media_player"),
+            ("com.tcl.mediaCenter", "tcl_media_player"),
+            ("com.tcl.mediacenter", "tcl_media_player"),
+        ):
+            with self.subTest(package=package):
+                self.assertEqual(name, packages.get(package))
+
     def test_rejects_bad_metadata(self):
         rows = self.catalog["icons"]
         for updates in ({"packages": ["a.b", "a.b"]}, {"scale": 0}, {"scale": True},
