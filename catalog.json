@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "icons": [
     {
       "name": "anydesk",
@@ -116,6 +116,17 @@
       ]
     },
     {
+      "name": "ivi",
+      "packages": [
+        "ru.ivi.client"
+      ],
+      "scale": 1.48,
+      "badge": [
+        67,
+        35
+      ]
+    },
+    {
       "name": "jellyfin",
       "packages": [
         "org.jellyfin.androidtv",
@@ -132,6 +143,18 @@
       "badge": [
         43,
         30
+      ]
+    },
+    {
+      "name": "kinopoisk",
+      "packages": [
+        "ru.kinopoisk.tv",
+        "ru.kinopoisk"
+      ],
+      "scale": 0.96,
+      "badge": [
+        45,
+        42
       ]
     },
     {
@@ -180,6 +203,18 @@
       "badge": [
         28,
         39
+      ]
+    },
+    {
+      "name": "okko",
+      "packages": [
+        "tv.okko.androidtv",
+        "ru.more.play"
+      ],
+      "scale": 1.48,
+      "badge": [
+        69,
+        40
       ]
     },
     {
@@ -237,6 +272,19 @@
       "badge": [
         36,
         35
+      ]
+    },
+    {
+      "name": "tcl_media_player",
+      "packages": [
+        "com.tcl.ui_mediaCenter",
+        "com.tcl.mediaCenter",
+        "com.tcl.mediacenter"
+      ],
+      "scale": 1.06,
+      "badge": [
+        45,
+        37
       ]
     },
     {
