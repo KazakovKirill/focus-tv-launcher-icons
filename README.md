@@ -1,9 +1,9 @@
-# TV Launcher Icons
+# Focus TV Launcher Icons
 
-Коллекция значков для интерфейса Focus на Android TV.
+Коллекция значков для Focus TV Launcher на Android TV.
 Лаунчер выбирает значок по имени пакета на устройстве.
 
-[Запросить значок](https://github.com/KazakovKirill/tv-launcher-icons/issues/new?template=request.yml) · [Предложить значок](https://github.com/KazakovKirill/tv-launcher-icons/issues/new?template=contribute.yml) · [Посмотреть коллекцию](icons/) · [Последний выпуск](https://github.com/KazakovKirill/tv-launcher-icons/releases/latest)
+[Запросить значок](https://github.com/KazakovKirill/focus-tv-launcher-icons/issues/new?template=request.yml) · [Предложить значок](https://github.com/KazakovKirill/focus-tv-launcher-icons/issues/new?template=contribute.yml) · [Посмотреть коллекцию](icons/) · [Последний выпуск](https://github.com/KazakovKirill/focus-tv-launcher-icons/releases/latest)
 
 Заявки открыты для всех. Не прикладывайте APK, личные данные и снимки экрана с данными аккаунтов.
 

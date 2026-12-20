@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const read = path => readFileSync(new URL(path, import.meta.url));
 const { version } = JSON.parse(read('catalog.json'));
 const zip = read('dist/icons.zip');
+// Existing clients verify this collection ID independently of its repository URL.
 const manifest = {
   schema: 1, collection: 'tv-launcher-icons', version,
   size: zip.length,

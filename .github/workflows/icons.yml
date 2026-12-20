@@ -27,7 +27,7 @@ jobs:
 
   publish:
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'KazakovKirill/tv-launcher-icons'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'KazakovKirill/focus-tv-launcher-icons'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment: icon-releases
@@ -60,4 +60,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v$VERSION" dist/icons.json dist/icons.zip --target "$GITHUB_SHA" --latest \
-            --title "TV Launcher icons $VERSION" --notes "Verified collection for Focus. See catalog.json in this release for the package list."
+            --title "Focus TV Launcher icons $VERSION" --notes "Verified collection for Focus. See catalog.json in this release for the package list."
