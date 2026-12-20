@@ -75,7 +75,7 @@ def compile_icons(records, directory):
     names, packages, files = set(), set(), set()
     result = []
     for record in records:
-        check(set(record) <= {"name", "packages", "scale", "tint", "neutral"}, "Unknown icon property")
+        check(set(record) <= {"name", "packages", "scale", "tint", "neutral", "badge"}, "Unknown icon property")
         name, ids = record["name"], record["packages"]
         check(NAME.fullmatch(name) and name not in names, f"Invalid or duplicate name {name}")
         names.add(name)
@@ -88,6 +88,10 @@ def compile_icons(records, directory):
         check(type(scale) in (float, int) and math.isfinite(scale) and .5 <= scale <= 1.6, "Invalid scale")
         if "tint" in record:
             check(re.fullmatch(r"foreground|#[a-fA-F0-9]{6}", record["tint"]), "Invalid tint")
+        if "badge" in record:
+            badge = record["badge"]
+            check(type(badge) is list and len(badge) == 2 and
+                  all(type(coord) is int and 10 <= coord <= 70 for coord in badge), "Invalid badge position")
         icon = dict(record)
         for key in ("vector", "neutral"):
             if key == "neutral" and key not in record:

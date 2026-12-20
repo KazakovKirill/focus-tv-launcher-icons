@@ -31,7 +31,7 @@ class CollectionTest(unittest.TestCase):
         rows = self.catalog["icons"]
         for updates in ({"packages": ["a.b", "a.b"]}, {"scale": 0}, {"scale": True},
                         {"neutral": "../sample"}, {"packages": ["*"]}, {"name": "../x"},
-                        {"tint": "red"}, {"external": "url"}):
+                        {"tint": "red"}, {"badge": [0, 100]}, {"badge": [10]}, {"external": "url"}):
             with self.subTest(updates=updates), self.assertRaises(ValueError):
                 compile_icons([dict(rows[0], **updates), *rows[1:]], ROOT / "icons")
 
